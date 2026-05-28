@@ -1,0 +1,27 @@
+body{
+    display: grid;
+    grid-template: 
+    "top" 50vh
+    "bottom" 50vh;
+}
+#top-side{
+    grid-area: top;
+}
+#lower-side{
+    grid-area: bottom;
+}
+.btn-color{
+    border: solid 2px;
+}
+.btn-color:hover{
+    background-color: black;
+    color: white;
+}
+.btn-color:active{
+    color: rgb(157, 154, 154) !important;
+    background-color: rgb(38, 32, 32) !important;
+    border: solid black 2px !important;
+}
+.container-style{
+    border-bottom: solid 1px;
+}
