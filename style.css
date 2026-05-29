@@ -1,5 +1,6 @@
 body{
     display: grid;
+    background: #9AB17A;
     grid-template: 
     "top" 50vh
     "bottom" 50vh;
@@ -7,21 +8,40 @@ body{
 #top-side{
     grid-area: top;
 }
+#top-side .timer-color{
+    background: #fcf1c3;
+    box-shadow: 3px 3px 10px;
+}
+.timer-color .font-style{
+    font-size: 5rem;
+}
+.int-style{
+    font-size: 2rem;
+    width: 6.5rem;
+    height: 5rem;
+    display: inline;
+}
+#start{
+    width: 5rem;
+}
+#reset{
+    width: 5rem;
+}
 #lower-side{
     grid-area: bottom;
 }
-.btn-color{
+#lower-side .btn-color{
     border: solid 2px;
 }
-.btn-color:hover{
+#lower-side .btn-color:hover{
     background-color: black;
     color: white;
 }
-.btn-color:active{
+#lower-side .btn-color:active{
     color: rgb(157, 154, 154) !important;
     background-color: rgb(38, 32, 32) !important;
     border: solid black 2px !important;
 }
-.container-style{
+#lower-side .container-style{
     border-bottom: solid 1px;
 }
