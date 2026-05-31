@@ -49,6 +49,7 @@ function saveTask() {
         amout.classList.add("is-invalid");
     } else {
         taskName.classList.remove("is-invalid");
+        amout.classList.remove("is-invalid");
         tasks.push({
             name: taskName.value,
             complete: 0,

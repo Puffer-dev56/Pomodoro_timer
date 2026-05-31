@@ -11,18 +11,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
-    <div class="container-fluid d-flex align-items-center" id="top-side">
-        <div class="container rounded-5 w-75 timer-color">
+<body class="container d-flex flex-column">
+    <div class="container-fluid d-flex align-items-center mt-4" id="top-side">
+        <div class="container rounded-5 timer-color">
             <div class="row mt-4">
-                <div class="col d-flex justify-content-center gap-3">
+                <div class="col d-flex flex-wrap pt-2 px-2 justify-content-center gap-3">
                     <button class="btn btn-outline-info active" id="Pomodoro">Pomodoro</button>
                     <button class="btn btn-outline-info" id="Short">Short Break</button>
                     <button class="btn btn-outline-info" id="Long">Long Break</button>
                 </div>
             </div>
-            <div class="row m-2 pt-3">
-                <div class="col d-flex justify-content-center align-items-center font-style fw-bold">
+            <div class="row m-2 pt-2">
+                <div class="col d-flex flex-wrap justify-content-center align-items-center font-style fw-bold">
                     <span class="counter">00</span>:<span class="counter">00</span>:<span class="counter">00</span>
                 </div>
             </div>
@@ -34,7 +34,7 @@
             </div>
         </div>
     </div>
-    <div class="container-fluid" id="lower-side">
+    <div class="container-fluid mt-4" id="lower-side">
         <div class="d-flex justify-content-end container-style">
             <button class="rounded-5 btn btn-dark mb-2" data-bs-toggle="modal" data-bs-target="#addModal"><span class="me-1">&#10010;</span>Add task</button>
         </div>

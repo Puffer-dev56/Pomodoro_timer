@@ -1,9 +1,6 @@
 body{
     display: grid;
     background: #9AB17A;
-    grid-template: 
-    "top" 50vh
-    "bottom" 50vh;
 }
 #top-side{
     grid-area: top;
@@ -13,7 +10,10 @@ body{
     box-shadow: 3px 3px 10px;
 }
 .timer-color .font-style{
-    font-size: 5rem;
+    font-size: clamp(2.75rem, 10vw, 6rem);
+}
+#top-side .btn{
+    font-size: clamp(0.75rem,2vw,1.2rem);
 }
 .int-style{
     font-size: 2rem;
