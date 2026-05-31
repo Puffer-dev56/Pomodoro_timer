@@ -45,3 +45,6 @@ body{
 #lower-side .container-style{
     border-bottom: solid 1px;
 }
+.card-bg-color{
+    background: #03d9ff;
+}
