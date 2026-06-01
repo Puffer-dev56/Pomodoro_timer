@@ -5,6 +5,8 @@ let counter;
 let isStart = false;
 let isPause = false;
 let tasks = [];
+const getAlarm = document.querySelector("#alarm");
+const backGround = document.querySelector("body");
 const Spans = document.querySelectorAll(".counter");
 const btnStart = document.querySelector("#start");
 const btnReset = document.querySelector("#reset");
@@ -82,8 +84,8 @@ function taskRenderer() {
         cardBody.classList.add("card-body", "d-flex", "justify-content-between");
         labAmount.classList.add("badge", "text-warning", "fs-4");
         labName.classList.add("fw-bold");
-        if(index == 0){
-            taskCard.classList.add("card-bg-color");
+        if (index == 0) {
+            cardheader.classList.add("card-bg-color");
         }
         labName.textContent = item.name;
         spanAmt.textContent = item.complete;
@@ -105,13 +107,15 @@ function preventTextError(intText) {
     });
 }
 function Reset() {
+    backGround.classList.remove("animation");
+    getAlarm.pause();
     if (isStart == true || isPause == true) {
         isStart = false;
         isPause = false;
         btnStart.textContent = "Start";
-        btnStart.removeEventListener("click",BeforeCountdown);
-        btnStart.removeEventListener("click",Pause);
-        btnStart.addEventListener("click",BeforeCountdown);
+        btnStart.removeEventListener("click", BeforeCountdown);
+        btnStart.removeEventListener("click", Pause);
+        btnStart.addEventListener("click", BeforeCountdown);
         clearInterval(counter);
     }
     if (btnDoro.classList.contains("active")) {
@@ -175,12 +179,12 @@ function ChangeState() {
             loadCurrentTime();
         }
     } else {
-        if(btnDoro.classList.contains("active")){
+        if (btnDoro.classList.contains("active")) {
             btnDoro.classList.remove("active");
             btnShort.classList.add("active");
             btnLong.classList.remove("active");
             loadCurrentTime();
-        }else{
+        } else {
             btnDoro.classList.add("active");
             btnShort.classList.remove("active");
             btnLong.classList.remove("active");
@@ -219,6 +223,8 @@ function CorrectInput() {
     return correcter;
 }
 function BeforeCountdown(save = true) {
+    getAlarm.pause();
+    backGround.classList.add("animation");
     if (save && !isPause) {
         saveCurrentTime();
     }
@@ -232,6 +238,7 @@ function BeforeCountdown(save = true) {
         isPause = false;
     }
 } function Pause() {
+    backGround.classList.remove("animation");
     clearInterval(counter);
     isStart = false;
     isPause = true;
@@ -241,6 +248,7 @@ function BeforeCountdown(save = true) {
 }
 function Countdown(startTime, counter) {
     if ((startTime[0] <= 0) && (startTime[1] <= 0) && (startTime[2] == 0)) {
+        backGround.classList.remove("animation");
         clearInterval(counter);
         btnStart.textContent = "Start"
         isStart = false;
@@ -248,6 +256,7 @@ function Countdown(startTime, counter) {
         btnStart.removeEventListener("click", BeforeCountdown);
         btnStart.removeEventListener("click", Pause);
         btnStart.addEventListener("click", BeforeCountdown);
+        getAlarm.play();
         ChangeState();
         return;
 

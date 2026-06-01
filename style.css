@@ -1,6 +1,10 @@
 body{
     display: grid;
     background: #9AB17A;
+    transition: background-color 0.5s;
+}
+.animation{
+    background-color: #d6a85a;
 }
 #top-side{
     grid-area: top;
@@ -46,5 +50,5 @@ body{
     border-bottom: solid 1px;
 }
 .card-bg-color{
-    background: #03d9ff;
+    background: #77aeff;
 }
